@@ -79,7 +79,7 @@ def inform(tree, node):
         send_configuration(serial, True)
         LOG.error("Device %s booted", serial)
 
-    LOG.error("Device %s informed us. cwmpipd %s. Events %s", serial, cwmpid, ", ".join(events))
+    LOG.error("Device %s informed us. cwmpid %s. Events %s", serial, cwmpid, ", ".join(events))
     response = make_response(render_template('inform.jinja.xml', cwmpid=cwmpid))
     response.headers['Content-Type'] = 'text/xml; charset="utf-8"'
     response.headers['SOAPServer'] = 'femto-acs/1.1.1'
